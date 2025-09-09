@@ -1,0 +1,44 @@
+{
+  "name": "sih-1-backend",
+  "description": "AI Career Counselor Backend for J&K College Data Management System",
+  "repository": "https://github.com/your-username/sih-1",
+  "logo": "https://cdn.jsdelivr.net/npm/heroku@7.60.2/assets/heroku.png",
+  "keywords": ["node", "express", "ai", "career-counselor", "gemini", "mongodb", "postgresql"],
+  "image": "heroku/nodejs",
+  "addons": [
+    {
+      "plan": "heroku-postgresql:mini"
+    },
+    {
+      "plan": "heroku-redis:mini"
+    }
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    },
+    "JWT_SECRET": {
+      "description": "JWT secret key for authentication",
+      "generator": "secret"
+    },
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API key for AI features"
+    },
+    "MONGODB_URI": {
+      "description": "MongoDB connection string"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "stack": "heroku-22"
+}

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sih-1-backend
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    autoDeploy: true
+
+databases:
+  - name: sih-1-postgres
+    plan: free
+    
+  - name: sih-1-redis
+    plan: free
